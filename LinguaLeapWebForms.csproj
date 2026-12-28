@@ -1,0 +1,523 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A1B2C3D4-1111-4E2F-9A3B-5C6D7E8F9012}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>LinguaLeapWebForms</RootNamespace>
+    <AssemblyName>LinguaLeapWebForms</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <!-- Standard web-project marker. Without it Visual Studio treats this as a VS 2010
+         project and runs a no-op "upgrade" on every open, leaving Backup folders and
+         UpgradeLog files behind each time. -->
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <!-- PackageReference instead of packages.config so MSBuild can restore without
+         nuget.exe being installed separately. -->
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EntityFramework" Version="6.5.1" />
+    <PackageReference Include="Microsoft.AspNet.Identity.EntityFramework" Version="2.2.4" />
+    <PackageReference Include="Microsoft.AspNet.Identity.Owin" Version="2.2.4" />
+    <PackageReference Include="Microsoft.Owin.Host.SystemWeb" Version="4.2.2" />
+    <PackageReference Include="HtmlSanitizer" Version="9.2.1039" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Stylesheets and scripts. IIS Express serves these straight off disk, so the
+         site ran fine without them being listed here, but they did not appear in
+         Solution Explorer and would have been left out of a publish. -->
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\site.css" />
+    <Content Include="Scripts\jquery.min.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Default.aspx" />
+    <Content Include="Site.master" />
+    <Content Include="Web.config" />
+    <Content Include="Global.asax" />
+    <Content Include="Account\Register.aspx" />
+    <Content Include="Account\Login.aspx" />
+    <Content Include="Account\AccessDenied.aspx" />
+    <Content Include="Admin\CreateAccount.aspx" />
+    <Content Include="Admin\Web.config" />
+    <Content Include="Languages.aspx" />
+    <Content Include="LanguageDetails.aspx" />
+    <Content Include="LessonPreview.aspx" />
+    <Content Include="Forum.aspx" />
+    <Content Include="ForumPost.aspx" />
+    <Content Include="Member\Web.config" />
+    <Content Include="Member\StudyLesson.aspx" />
+    <Content Include="Member\TakeQuiz.aspx" />
+    <Content Include="Member\QuizResult.aspx" />
+    <Content Include="Member\Dashboard.aspx" />
+    <Content Include="Member\NewPost.aspx" />
+    <Content Include="Member\EditPost.aspx" />
+    <Content Include="Member\DeletePost.aspx" />
+    <Content Include="Teacher\Web.config" />
+    <Content Include="Teacher\ManageLessons.aspx" />
+    <Content Include="Teacher\EditLesson.aspx" />
+    <Content Include="Teacher\DeleteLesson.aspx" />
+    <Content Include="Teacher\ManageQuiz.aspx" />
+    <Content Include="Teacher\EditQuestion.aspx" />
+    <Content Include="Teacher\DeleteQuestion.aspx" />
+    <Content Include="Admin\ManageLanguages.aspx" />
+    <Content Include="Admin\EditLanguage.aspx" />
+    <Content Include="Admin\DeleteLanguage.aspx" />
+    <Content Include="Admin\Accounts.aspx" />
+    <Content Include="Admin\EditAccount.aspx" />
+    <Content Include="Admin\DeleteAccount.aspx" />
+    <Content Include="Account\Profile.aspx" />
+    <Content Include="Member\EditReply.aspx" />
+    <Content Include="Member\Report.aspx" />
+    <Content Include="Admin\Reports.aspx" />
+    <Content Include="Account\Settings.aspx" />
+    <Content Include="Leaderboard.aspx" />
+    <Content Include="NotFound.aspx" />
+    <Content Include="Error.aspx" />
+    <Content Include="Admin\Badges.aspx" />
+    <Content Include="Admin\Badge.aspx" />
+    <Content Include="Admin\Announcements.aspx" />
+    <Content Include="Account\Notifications.aspx" />
+    <Content Include="Account\Announcement.aspx" />
+    <Content Include="Account\MarkNotificationsRead.ashx" />
+    <Content Include="Member\Badges.aspx" />
+    <Content Include="Account\SetTheme.ashx" />
+    <Content Include="Account\InputRejected.aspx" />
+    <Content Include="Scripts\lesson-editor.js" />
+    <Content Include="Scripts\pronounce.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Site.master.cs">
+      <DependentUpon>Site.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.master.designer.cs">
+      <DependentUpon>Site.master</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Startup.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="Account\Register.aspx.cs">
+      <DependentUpon>Register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Register.aspx.designer.cs">
+      <DependentUpon>Register.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\CreateAccount.aspx.cs">
+      <DependentUpon>CreateAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\CreateAccount.aspx.designer.cs">
+      <DependentUpon>CreateAccount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\DemoData.cs" />
+    <Compile Include="Data\SeedAccounts.cs" />
+    <Compile Include="Languages.aspx.cs">
+      <DependentUpon>Languages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Languages.aspx.designer.cs">
+      <DependentUpon>Languages.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LanguageDetails.aspx.cs">
+      <DependentUpon>LanguageDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LanguageDetails.aspx.designer.cs">
+      <DependentUpon>LanguageDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LessonPreview.aspx.cs">
+      <DependentUpon>LessonPreview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LessonPreview.aspx.designer.cs">
+      <DependentUpon>LessonPreview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Forum.aspx.cs">
+      <DependentUpon>Forum.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Forum.aspx.designer.cs">
+      <DependentUpon>Forum.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ForumPost.aspx.cs">
+      <DependentUpon>ForumPost.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ForumPost.aspx.designer.cs">
+      <DependentUpon>ForumPost.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\DailyStreak.cs" />
+    <Compile Include="Member\StudyLesson.aspx.cs">
+      <DependentUpon>StudyLesson.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\StudyLesson.aspx.designer.cs">
+      <DependentUpon>StudyLesson.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\TakeQuiz.aspx.cs">
+      <DependentUpon>TakeQuiz.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\TakeQuiz.aspx.designer.cs">
+      <DependentUpon>TakeQuiz.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\QuizResult.aspx.cs">
+      <DependentUpon>QuizResult.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\QuizResult.aspx.designer.cs">
+      <DependentUpon>QuizResult.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\NewPost.aspx.cs">
+      <DependentUpon>NewPost.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\NewPost.aspx.designer.cs">
+      <DependentUpon>NewPost.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\EditPost.aspx.cs">
+      <DependentUpon>EditPost.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\EditPost.aspx.designer.cs">
+      <DependentUpon>EditPost.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\DeletePost.aspx.cs">
+      <DependentUpon>DeletePost.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\DeletePost.aspx.designer.cs">
+      <DependentUpon>DeletePost.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ContentSanitizer.cs" />
+    <Compile Include="Teacher\ManageLessons.aspx.cs">
+      <DependentUpon>ManageLessons.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Teacher\ManageLessons.aspx.designer.cs">
+      <DependentUpon>ManageLessons.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Teacher\EditLesson.aspx.cs">
+      <DependentUpon>EditLesson.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Teacher\EditLesson.aspx.designer.cs">
+      <DependentUpon>EditLesson.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Teacher\DeleteLesson.aspx.cs">
+      <DependentUpon>DeleteLesson.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Teacher\DeleteLesson.aspx.designer.cs">
+      <DependentUpon>DeleteLesson.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Teacher\ManageQuiz.aspx.cs">
+      <DependentUpon>ManageQuiz.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Teacher\ManageQuiz.aspx.designer.cs">
+      <DependentUpon>ManageQuiz.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Teacher\EditQuestion.aspx.cs">
+      <DependentUpon>EditQuestion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Teacher\EditQuestion.aspx.designer.cs">
+      <DependentUpon>EditQuestion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Teacher\DeleteQuestion.aspx.cs">
+      <DependentUpon>DeleteQuestion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Teacher\DeleteQuestion.aspx.designer.cs">
+      <DependentUpon>DeleteQuestion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\ManageLanguages.aspx.cs">
+      <DependentUpon>ManageLanguages.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ManageLanguages.aspx.designer.cs">
+      <DependentUpon>ManageLanguages.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\EditLanguage.aspx.cs">
+      <DependentUpon>EditLanguage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\EditLanguage.aspx.designer.cs">
+      <DependentUpon>EditLanguage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\DeleteLanguage.aspx.cs">
+      <DependentUpon>DeleteLanguage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\DeleteLanguage.aspx.designer.cs">
+      <DependentUpon>DeleteLanguage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Accounts.aspx.cs">
+      <DependentUpon>Accounts.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Accounts.aspx.designer.cs">
+      <DependentUpon>Accounts.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\EditAccount.aspx.cs">
+      <DependentUpon>EditAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\EditAccount.aspx.designer.cs">
+      <DependentUpon>EditAccount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\DeleteAccount.aspx.cs">
+      <DependentUpon>DeleteAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\DeleteAccount.aspx.designer.cs">
+      <DependentUpon>DeleteAccount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ForumModeration.cs" />
+    <Compile Include="Member\EditReply.aspx.cs">
+      <DependentUpon>EditReply.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\EditReply.aspx.designer.cs">
+      <DependentUpon>EditReply.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Avatars.cs" />
+    <Compile Include="Data\Pronunciation.cs" />
+    <Compile Include="Member\Report.aspx.cs">
+      <DependentUpon>Report.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\Report.aspx.designer.cs">
+      <DependentUpon>Report.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Reports.aspx.cs">
+      <DependentUpon>Reports.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Reports.aspx.designer.cs">
+      <DependentUpon>Reports.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ForumReport.cs" />
+    <Compile Include="Data\ForumReports.cs" />
+    <Compile Include="Data\DatabaseSetup.cs" />
+    <Compile Include="Account\Settings.aspx.cs">
+      <DependentUpon>Settings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Settings.aspx.designer.cs">
+      <DependentUpon>Settings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\SetTheme.ashx.cs">
+      <DependentUpon>SetTheme.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Data\Themes.cs" />
+    <Compile Include="Data\Badges.cs" />
+    <Compile Include="Data\Leaderboard.cs" />
+    <Compile Include="Data\Notifications.cs" />
+    <Compile Include="Data\LessonOrder.cs" />
+    <Compile Include="Data\StatusMessage.cs" />
+    <Compile Include="Models\BadgeRule.cs" />
+    <Compile Include="Models\CustomBadge.cs" />
+    <Compile Include="Admin\Badges.aspx.cs">
+      <DependentUpon>Badges.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Badges.aspx.designer.cs">
+      <DependentUpon>Badges.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\Badge.aspx.cs">
+      <DependentUpon>Badge.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Badge.aspx.designer.cs">
+      <DependentUpon>Badge.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Notification.cs" />
+    <Compile Include="Models\Announcement.cs" />
+    <Compile Include="Admin\Announcements.aspx.cs">
+      <DependentUpon>Announcements.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\Announcements.aspx.designer.cs">
+      <DependentUpon>Announcements.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Notifications.aspx.cs">
+      <DependentUpon>Notifications.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Notifications.aspx.designer.cs">
+      <DependentUpon>Notifications.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\Announcement.aspx.cs">
+      <DependentUpon>Announcement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Announcement.aspx.designer.cs">
+      <DependentUpon>Announcement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\MarkNotificationsRead.ashx.cs">
+      <DependentUpon>MarkNotificationsRead.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UserBadge.cs" />
+    <Compile Include="NotFound.aspx.cs">
+      <DependentUpon>NotFound.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Leaderboard.aspx.cs">
+      <DependentUpon>Leaderboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Leaderboard.aspx.designer.cs">
+      <DependentUpon>Leaderboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Member\Badges.aspx.cs">
+      <DependentUpon>Badges.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Member\Badges.aspx.designer.cs">
+      <DependentUpon>Badges.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Models\ApplicationUser.cs" />
+    <Compile Include="Models\Roles.cs" />
+    <Compile Include="Models\Language.cs" />
+    <Compile Include="Models\Lesson.cs" />
+    <Compile Include="Models\Quiz.cs" />
+    <Compile Include="Models\Question.cs" />
+    <Compile Include="Models\QuizAttempt.cs" />
+    <Compile Include="Models\ForumPost.cs" />
+    <Compile Include="Models\ForumComment.cs" />
+    <Compile Include="Data\ApplicationDbContext.cs" />
+    <Compile Include="Data\SeedContent.cs" />
+    <Compile Include="Data\SpanishCourse.cs" />
+    <Compile Include="Data\KoreanCourse.cs" />
+    <Compile Include="Data\ChineseCourse.cs" />
+    <Compile Include="Data\MalayCourse.cs" />
+    <Compile Include="Data\JapaneseCourse.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- Locate Microsoft.WebApplication.targets ourselves.
+       VSToolsPath's built-in fallback points into
+       "Program Files (x86)\MSBuild\Microsoft\VisualStudio\v<n>", a location that no
+       longer exists on VS 2022 and later. On those installs the web targets live under
+       the VS installation instead, so BOTH Visual Studio and command-line MSBuild fail
+       to import them and the project will not load at all.
+
+       So we probe rather than assume. Every line below is skipped the moment VSToolsPath
+       already points somewhere valid, so the first hit wins: first whatever version the
+       host reported (correct even on a VS newer than any listed here), then the versions
+       we know about, under both the MSBuild extensions root and the VS install root.
+       This is what lets the project open and build on a teammate's machine with no
+       arguments and no edits, whichever Visual Studio they installed. -->
+  <PropertyGroup>
+    <_LLWebTargetsTail>WebApplications\Microsoft.WebApplication.targets</_LLWebTargetsTail>
+    <_LLExtRoot>$(MSBuildExtensionsPath)\Microsoft\VisualStudio</_LLExtRoot>
+    <_LLVsRoot>$(VsInstallRoot)\MSBuild\Microsoft\VisualStudio</_LLVsRoot>
+    <!-- The version the host reported, if it reported one. -->
+    <VSToolsPath Condition="'$(VisualStudioVersion)' != '' And !Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLVsRoot)\v$(VisualStudioVersion)\$(_LLWebTargetsTail)')">$(_LLVsRoot)\v$(VisualStudioVersion)</VSToolsPath>
+    <VSToolsPath Condition="'$(VisualStudioVersion)' != '' And !Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLExtRoot)\v$(VisualStudioVersion)\$(_LLWebTargetsTail)')">$(_LLExtRoot)\v$(VisualStudioVersion)</VSToolsPath>
+    <!-- Then known versions, newest first: VS 18 = v18.0, VS 2022 = v17.0, VS 2019 = v16.0. -->
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLVsRoot)\v18.0\$(_LLWebTargetsTail)')">$(_LLVsRoot)\v18.0</VSToolsPath>
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLExtRoot)\v18.0\$(_LLWebTargetsTail)')">$(_LLExtRoot)\v18.0</VSToolsPath>
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLVsRoot)\v17.0\$(_LLWebTargetsTail)')">$(_LLVsRoot)\v17.0</VSToolsPath>
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLExtRoot)\v17.0\$(_LLWebTargetsTail)')">$(_LLExtRoot)\v17.0</VSToolsPath>
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLVsRoot)\v16.0\$(_LLWebTargetsTail)')">$(_LLVsRoot)\v16.0</VSToolsPath>
+    <VSToolsPath Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)') And Exists('$(_LLExtRoot)\v16.0\$(_LLWebTargetsTail)')">$(_LLExtRoot)\v16.0</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(VSToolsPath)\$(_LLWebTargetsTail)')" />
+  <!-- Never imported (Condition="false"): Visual Studio looks for this exact line to recognise
+       a current web application project. See the VisualStudioVersion note above. -->
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- If nothing matched, say so plainly rather than letting the build fail later with a
+       confusing error about a missing target. -->
+  <Target Name="LLWarnMissingWebTargets" BeforeTargets="Build" Condition="!Exists('$(VSToolsPath)\$(_LLWebTargetsTail)')">
+    <Warning Text="Microsoft.WebApplication.targets was not found. Install the &quot;ASP.NET and web development&quot; workload in the Visual Studio Installer, then reload this project." />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:53974/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

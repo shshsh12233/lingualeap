@@ -1,0 +1,102 @@
+LINGUALEAP - HOW TO RUN IT
+==========================
+
+WHAT YOU NEED
+-------------
+- Windows with Visual Studio (2019, 2022 or newer).
+- In the Visual Studio Installer, the "ASP.NET and web development"
+  workload must be ticked. It includes everything else the site needs
+  (the local web server and the database).
+- Internet the first time you build, so Visual Studio can download the
+  project's packages.
+
+
+1. EXTRACT
+----------
+- Right-click LinguaLeapWebForms.zip  ->  Extract All...  ->  Extract.
+- Put it somewhere simple, like  C:\Projects  or your Desktop.
+- Do NOT run it from inside the zip, and avoid a OneDrive folder
+  (OneDrive syncing can lock files while it builds).
+
+
+2. OPEN AND RUN
+---------------
+- Open the extracted LinguaLeapWebForms folder.
+- Double-click  LinguaLeapWebForms.sln  (opens in Visual Studio).
+- Press Ctrl+F5 (Debug -> Start Without Debugging).
+  If you press F5 instead and Visual Studio asks to enable debugging,
+  just click OK - either way works.
+
+The first run takes a little longer: it downloads packages, then
+creates the database with the five courses, six accounts and about a
+month of sample activity (quiz scores, leaderboards, streaks, badges,
+forum discussions, a report to review, announcements). The home page
+opens in your browser.
+
+ALREADY RAN AN EARLIER VERSION? Your computer already has an old
+database, so the new sample data is not added. In Visual Studio open
+View -> SQL Server Object Explorer -> (localdb)\MSSQLLocalDB ->
+Databases, right-click LinguaLeapWebForms -> Delete (tick "Close
+existing connections"), then run the site again.
+
+
+3. SIGN IN
+----------
+All six accounts share one password, written at the top of
+ACCOUNTS.txt in the project folder.
+
+    Administrator   admin@lingualeap.local
+    Administrator   farid.hassan@lingualeap.local
+    Teacher         meiling.lim@lingualeap.local   (Chinese, Japanese, Korean)
+    Teacher         izzati.hamid@lingualeap.local  (Malay, Spanish)
+    Member          aisyah.rahman@example.com
+    Member          jason.wong@example.com
+
+Tip: use a private/incognito window for a second account, so you can
+be signed in as two roles at once.
+
+
+THINGS TO TRY
+-------------
+- As a guest:   browse Languages and read a free first lesson.
+                Press a speaker button to hear a word read aloud.
+                Try the moon button in the top bar (dark mode).
+- As a member:  study a lesson, take its quiz, check My Dashboard,
+                reply in the Community Forum, set a profile photo.
+- As a member:  click your name -> My badges. Both members already
+                have several.
+                Pick one with "Show on forum", or "Share on forum" to
+                post it. Then open Leaderboard and take a quiz to get
+                on this week's board (weeks reset Monday midnight,
+                Malaysia time).
+- Bell (any account): the bell beside your name shows a red number
+                when something new happens. Try: as Jason, reply to
+                one of Aisyah's posts -> Aisyah's bell. As admin, Admin ->
+                Announcements -> send one to Everyone.
+- Any account: click your name -> Dark mode (instant), or Settings
+                to pick Light or Dark. It is saved on your account.
+- As a member:  report someone else's forum post (the Report link).
+- Anyone:       search the Community Forum (box at the top).
+- As a teacher: Teaching -> Manage lessons, open a language and edit
+                a lesson with the Word-style editor.
+- As admin:     Admin -> Reports (one report is already waiting),
+                Manage accounts, Manage languages.
+- As admin:     Admin -> Badges: create a custom badge with an emoji,
+                then Manage -> award it to a member. Open any badge to
+                change its rule, e.g. Week Warrior: 7 -> 10 days.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+- "Microsoft.WebApplication.targets was not found" or the project
+  won't load: the "ASP.NET and web development" workload is missing.
+  Add it in the Visual Studio Installer.
+- "That email and password combination was not recognised": check the
+  password in ACCOUNTS.txt (it is case-sensitive), and that the file
+  Web.Secrets.config is in the project folder - the accounts are made
+  from it on the first run.
+- The browser shows an error about a master page: in Visual Studio,
+  right-click Default.aspx -> Set As Start Page, then press F5 again.
+- The page looks unstyled: press Ctrl+Shift+R in the browser.
+- Build errors about missing packages: check your internet connection,
+  then Build -> Rebuild Solution.

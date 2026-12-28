@@ -1,0 +1,114 @@
+================================================================
+LINGUALEAP - DEMO ACCOUNTS
+================================================================
+Every account and password lives in this one file. Nothing else
+in the project contains a credential.
+
+DO NOT COMMIT OR SHARE PUBLICLY.
+This file is in .gitignore, so git will not pick it up. It travels
+with the project folder (or zip), but it never reaches GitHub.
+
+There are six accounts, two for each role. They all use the SAME
+password, so there is only one thing to remember.
+
+    PASSWORD FOR ALL ACCOUNTS:   Lingua@123
+
+Sign in at:  http://localhost:<port>/Account/Login.aspx
+             (Visual Studio picks the port when you press F5)
+
+The app creates all six accounts the first time it runs, as long as
+Web.Secrets.config is in the project folder. The password comes from
+the SeedAdmin:Password value in that file - change both together.
+
+A brand-new database also gets about a month of sample activity, so
+every page has something to show: quiz scores and weekly
+leaderboards, streaks, badges, forum discussions, one pending and one
+resolved report, announcements and notifications. All dates are
+counted back from the day the database is created, so it always
+looks recent. To start again from scratch, delete the
+LinguaLeapWebForms database (SQL Server Object Explorer ->
+(localdb)\MSSQLLocalDB) and run the app.
+
+
+----------------------------------------------------------------
+THE SIX ACCOUNTS
+----------------------------------------------------------------
+
+ADMINISTRATORS
+  admin@lingualeap.local         main admin
+  farid.hassan@lingualeap.local  Farid - made the "Community Helper"
+                                 custom badge and restored a reported
+                                 reply on the Mandarin tones thread
+
+  Reaches   Admin > Manage languages   add / edit / delete a language
+            Admin > Manage accounts    edit / delete any other account
+            Admin > Create an account  any role, including another admin
+            Admin > Announcements      post to everyone or one role
+            Admin > Badges             custom badges, award / remove
+            Admin > Reports            1 pending report waiting (a
+                                       drama spoiler) + 1 resolved
+            Community Forum            hide / restore / delete posts
+                                       and replies, right on the forum
+
+
+TEACHERS / LECTURERS
+  meiling.lim@lingualeap.local   Ms Lim - Chinese, Japanese, Korean
+  izzati.hamid@lingualeap.local  Puan Izzati - Malay, Spanish
+
+  Reaches   Manage Lessons   edit lessons, quizzes and questions
+            My Content       the lessons this account wrote
+            Community Forum  answers members' questions; Ms Lim runs
+                             the "Speaking practice" thread
+  Blocked   every Admin page
+
+
+REGISTERED MEMBERS
+  aisyah.rahman@example.com      Aisyah - learning Japanese + Korean,
+                                 12-day streak, top of this week's
+                                 leaderboard, Japanese Graduate,
+                                 Community Helper badge
+  jason.wong@example.com         Jason - learning Spanish + Chinese,
+                                 2x Weekly Champion, Spanish Graduate,
+                                 dark theme
+
+  Good for  studying lessons, taking quizzes (score 5/5 to see the
+            celebration screen), dashboard, badges, streak pill.
+            Ownership test: signed in as one member, try to edit the
+            other's post - you are sent to Access Denied.
+  Blocked   every Teacher and Admin page
+
+
+----------------------------------------------------------------
+WHAT TO TRY - covers the marking criteria
+----------------------------------------------------------------
+  1. Signed out   browse Languages, open a language, read the
+                  free first lesson. Every later lesson shows a
+                  "Members only" lock. The forum is read-only.
+  2. Register     make a brand new account. Leave fields blank or
+                  use a weak password to see BOTH client-side and
+                  server-side validation fire.
+  3. As a member  study a lesson, take the quiz, see it marked
+                  instantly, watch the dashboard and leaderboard.
+  4. As a member  post in the forum, then edit and delete it.
+  5. As a teacher write a lesson, add a quiz and questions.
+  6. As an admin  add a language, review the pending report,
+                  post an announcement.
+  7. On a phone   resize the browser narrow. The nav collapses
+                  behind the hamburger and nothing scrolls
+                  sideways.
+
+
+----------------------------------------------------------------
+NOTES
+----------------------------------------------------------------
+- These accounts live only in each computer's local LocalDB
+  database. They are not real credentials and nothing is deployed
+  with them.
+- Streaks advance once per calendar day per account.
+- Cloning from GitHub does NOT include this file or
+  Web.Secrets.config, so no accounts are created. Copy
+  Web.Secrets.config.example to Web.Secrets.config and set the
+  password, or just use the zip.
+- Password rules (App_Start/IdentityConfig.cs): at least 6
+  characters with an uppercase letter, a lowercase letter, a digit
+  and a symbol.

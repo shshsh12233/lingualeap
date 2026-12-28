@@ -1,0 +1,38 @@
+bin/
+obj/
+packages/
+.vs/
+*.user
+*.suo
+
+# Secrets never get committed - this repo goes public.
+Web.Secrets.config
+
+# Visual Studio writes these when it reloads a project it considers older than
+# itself. The migration is a no-op here (verified: the backed-up .csproj is
+# byte-identical to the live one), so they are pure noise. It numbers them
+# (Backup1, Backup2...) on each reload, hence the wildcard.
+Backup*/
+UpgradeLog*.htm
+
+# Every account and password lives in ACCOUNTS.txt. Never committed -
+# this repo is public. Teammates get it by copying the project folder,
+# or they copy Web.Secrets.config.example and register their own account.
+ACCOUNTS.txt
+docs/TEST-ACCOUNTS.txt
+TEST-ACCOUNTS.txt
+
+# Profile photos people upload. User data, not source - like the database, it
+# stays on the machine that runs the site.
+Uploads/
+
+# Saved by Admin -> Share data so a zipped copy carries the site's data. It holds
+# account emails and password hashes, so it travels in the zip but never to GitHub.
+App_Data/shared-data.json
+App_Data/*.tmp
+
+# Per-machine Claude Code settings, not project configuration.
+.claude/
+
+# Python test scripts (tests/): compiled cache only.
+__pycache__/

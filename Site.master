@@ -1,0 +1,352 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="LinguaLeapWebForms.SiteMaster" %>
+
+<!DOCTYPE html>
+<%-- The theme is set on the server, so the page never flashes the wrong colours. --%>
+<html lang="en" data-bs-theme="<%: CurrentTheme %>">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <%-- Content is set in Page_Load (the head is a server control). --%>
+    <meta id="ColorSchemeMeta" runat="server" name="color-scheme" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server" /> - LinguaLeap</title>
+    <link rel="stylesheet" href="<%: Asset("~/Content/bootstrap.min.css") %>" />
+    <link rel="stylesheet" href="<%: Asset("~/Content/site.css") %>" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="MainForm" runat="server">
+        <%-- Needed for client-side validation (it adds jQuery and the validation script). --%>
+        <asp:ScriptManager ID="MainScriptManager" runat="server" />
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light mb-4">
+                <div class="container">
+                    <a class="navbar-brand" href="<%: ResolveUrl("~/Default.aspx") %>">LinguaLeap</a>
+
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#MainNav" aria-controls="MainNav"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="MainNav">
+                    <%-- Links for everyone, then one dropdown per role. --%>
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link<%: ActiveClass("~/Default.aspx") %>" href="<%: ResolveUrl("~/Default.aspx") %>">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link<%: ActiveClass("~/Languages.aspx", "~/LanguageDetails.aspx", "~/LessonPreview.aspx", "~/Member/StudyLesson.aspx", "~/Member/TakeQuiz.aspx", "~/Member/QuizResult.aspx") %>" href="<%: ResolveUrl("~/Languages.aspx") %>">Languages</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link<%: ActiveClass("~/Forum.aspx", "~/ForumPost.aspx", "~/Member/NewPost.aspx", "~/Member/EditPost.aspx", "~/Member/DeletePost.aspx", "~/Member/EditReply.aspx", "~/Member/Report.aspx") %>" href="<%: ResolveUrl("~/Forum.aspx") %>">Community Forum</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link<%: ActiveClass("~/Leaderboard.aspx") %>" href="<%: ResolveUrl("~/Leaderboard.aspx") %>">Leaderboard</a>
+                        </li>
+                        <asp:PlaceHolder ID="MemberNav" runat="server" Visible="false">
+                            <li class="nav-item">
+                                <a class="nav-link<%: ActiveClass("~/Member/Dashboard.aspx") %>" href="<%: ResolveUrl("~/Member/Dashboard.aspx") %>">My Dashboard</a>
+                            </li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="TeacherNav" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle<%: ActiveClass("~/Teacher/") %>" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">Teaching</a>
+                                <ul class="dropdown-menu ll-menu">
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Teacher/ManageLessons.aspx") %>">Manage lessons</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Teacher/ManageLessons.aspx?mine=1") %>">My content</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Teacher/EditLesson.aspx") %>">Write a new lesson</a></li>
+                                </ul>
+                            </li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="AdminNav" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle<%: ActiveClass("~/Admin/") %>" href="#" role="button"
+                                   data-bs-toggle="dropdown" aria-expanded="false">Admin</a>
+                                <ul class="dropdown-menu ll-menu">
+                                    <li>
+                                        <a class="dropdown-item d-flex justify-content-between align-items-center gap-3" href="<%: ResolveUrl("~/Admin/Reports.aspx") %>">
+                                            Reports <asp:Literal ID="ReportCountBadge" runat="server" />
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Admin/ManageLanguages.aspx") %>">Manage languages</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Admin/Accounts.aspx") %>">Manage accounts</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Admin/CreateAccount.aspx") %>">Create an account</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Admin/Announcements.aspx") %>">Announcements</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Admin/Badges.aspx") %>">Badges</a></li>
+                                </ul>
+                            </li>
+                        </asp:PlaceHolder>
+                    </ul>
+
+                    <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        <asp:PlaceHolder ID="AnonymousNav" runat="server">
+                            <%-- Guests' light/dark button (signed-in users have it in the avatar menu). --%>
+                            <li class="nav-item d-flex align-items-center">
+                                <button type="button" class="ll-theme-btn" data-ll-theme-toggle="true"
+                                        title="Switch between light and dark mode">
+                                    <span class="ll-when-light" aria-hidden="true">&#9790;</span>
+                                    <span class="ll-when-dark" aria-hidden="true">&#9728;</span>
+                                    <span class="visually-hidden ll-theme-label">Switch to dark mode</span>
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="<%: ResolveUrl("~/Account/Login.aspx") %>">Log in</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-primary btn-sm ll-nav-cta" href="<%: ResolveUrl("~/Account/Register.aspx") %>">Register</a>
+                            </li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="AuthenticatedNav" runat="server" Visible="false">
+                            <%-- Streak pill: Registered Members only. --%>
+                            <asp:PlaceHolder ID="StreakPillHolder" runat="server" Visible="false">
+                                <li class="nav-item d-flex align-items-center">
+                                    <span class="ll-chip ll-chip-streak" title="Your current daily streak">
+                                        &#128293; <asp:Literal ID="StreakCount" runat="server" />
+                                    </span>
+                                </li>
+                            </asp:PlaceHolder>
+                            <%-- Notification bell (filled in Page_PreRender in Site.master.cs). --%>
+                            <li class="nav-item dropdown ll-bell-item">
+                                <button type="button" class="ll-bell" id="BellToggle"
+                                        data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
+                                        aria-label="<%: BellLabel %>" title="Notifications">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/></svg>
+                                    <asp:Literal ID="BellCount" runat="server" />
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-lg-end ll-menu ll-notify-menu" aria-labelledby="BellToggle">
+                                    <div class="ll-notify-head">
+                                        <strong>Notifications</strong>
+                                        <asp:PlaceHolder ID="MarkReadHolder" runat="server" Visible="false">
+                                            <button type="button" class="ll-link-btn" data-ll-mark-read="true">Mark all as read</button>
+                                        </asp:PlaceHolder>
+                                    </div>
+                                    <%-- Administrators: a live count of the reports queue, always on top. --%>
+                                    <asp:PlaceHolder ID="PendingReportsRow" runat="server" Visible="false">
+                                        <a class="ll-notify-pinned" href="<%: ResolveUrl("~/Admin/Reports.aspx") %>">
+                                            <span aria-hidden="true">&#9873;</span>
+                                            <span class="flex-grow-1"><asp:Literal ID="PendingReportsText" runat="server" /></span>
+                                            <span aria-hidden="true">&rarr;</span>
+                                        </a>
+                                    </asp:PlaceHolder>
+                                    <asp:Repeater ID="BellList" runat="server">
+                                        <ItemTemplate>
+                                            <a class='ll-notify-item<%# (bool)Eval("IsRead") ? "" : " is-unread" %>' href='<%# Eval("OpenUrl") %>'>
+                                                <span class="ll-notify-icon" aria-hidden="true"><%# Eval("Icon") %></span>
+                                                <span class="ll-notify-text">
+                                                    <span><%# Eval("Message") %></span>
+                                                    <small class="text-muted"><%# Eval("When") %></small>
+                                                </span>
+                                                <asp:PlaceHolder runat="server" Visible='<%# !(bool)Eval("IsRead") %>'>
+                                                    <span class="ll-notify-dot"><span class="visually-hidden">Unread</span></span>
+                                                </asp:PlaceHolder>
+                                            </a>
+                                        </ItemTemplate>
+                                    </asp:Repeater>
+                                    <asp:PlaceHolder ID="BellEmpty" runat="server" Visible="false">
+                                        <p class="ll-notify-empty">You're all caught up.</p>
+                                    </asp:PlaceHolder>
+                                    <a class="ll-notify-foot" href="<%: ResolveUrl("~/Account/Notifications.aspx") %>">See all notifications</a>
+                                </div>
+                            </li>
+                            <%-- Avatar and name: opens the account menu. --%>
+                            <li class="nav-item dropdown">
+                                <%-- auto-close="outside" keeps the menu open while Dark mode is switched. --%>
+                                <a class="ll-account-toggle dropdown-toggle" href="#" role="button"
+                                   data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                                   aria-expanded="false" id="AccountMenuToggle">
+                                    <asp:Literal ID="AvatarMarkup" runat="server" />
+                                    <span class="ll-account-name"><asp:Literal ID="AccountName" runat="server" /></span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-lg-end ll-menu" aria-labelledby="AccountMenuToggle">
+                                    <li class="ll-menu-head">
+                                        <span class="ll-menu-email"><asp:Literal ID="AccountEmail" runat="server" /></span>
+                                        <span class="badge <%: RoleBadgeClass %>"><asp:Literal ID="AccountRole" runat="server" /></span>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Account/Profile.aspx") %>">My profile</a></li>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Account/Notifications.aspx") %>">Notifications</a></li>
+                                    <asp:PlaceHolder ID="BadgesMenuItem" runat="server" Visible="false">
+                                        <li><a class="dropdown-item" href="<%: ResolveUrl("~/Member/Badges.aspx") %>">My badges</a></li>
+                                    </asp:PlaceHolder>
+                                    <li><a class="dropdown-item" href="<%: ResolveUrl("~/Account/Settings.aspx") %>">Settings</a></li>
+                                    <li>
+                                        <button type="button" class="dropdown-item ll-theme-row" data-ll-theme-toggle="true"
+                                                role="switch" aria-checked="<%: CurrentTheme == "dark" ? "true" : "false" %>">
+                                            <span><span aria-hidden="true">&#9790;</span> Dark mode</span>
+                                            <span class="ll-switch" aria-hidden="true"><span class="ll-switch-knob"></span></span>
+                                        </button>
+                                    </li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <asp:LinkButton ID="LogoutButton" runat="server"
+                                            CssClass="dropdown-item ll-logout"
+                                            OnClick="LogoutButton_Click" CausesValidation="false"
+                                            data-ll-confirm="You will need your email and password to sign back in."
+                                            data-ll-confirm-title="Log out of LinguaLeap?"
+                                            data-ll-confirm-ok="Log out">Log out</asp:LinkButton>
+                                    </li>
+                                </ul>
+                            </li>
+                        </asp:PlaceHolder>
+                    </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <div class="container">
+            <main role="main" class="pb-4">
+                <%-- "New badge!" banner, shown once (Badges.TakeUnannounced). --%>
+                <asp:Repeater ID="NewBadgeList" runat="server">
+                    <ItemTemplate>
+                        <div class="ll-new-badge" role="status">
+                            <span class="ll-badge-medal"><%# Eval("Icon") %></span>
+                            <div class="ll-new-badge-text">
+                                <strong>&#127881; New badge: <%# Eval("Name") %></strong>
+                                <span><%# Eval("Description") %></span>
+                            </div>
+                            <div class="ll-new-badge-actions">
+                                <a class="btn btn-primary btn-sm" href='<%# Eval("ShareUrl") %>'>Share on forum</a>
+                                <a class="btn btn-outline-secondary btn-sm" href='<%# ResolveUrl("~/Member/Badges.aspx") %>'>My badges</a>
+                            </div>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </main>
+        </div>
+
+        <footer class="ll-site-footer border-top text-muted">
+            <div class="container py-3 d-flex justify-content-between flex-wrap gap-2">
+                <span>&copy; <%: DateTime.Now.Year %> LinguaLeap</span>
+                <span>A self-paced way to learn a new language.</span>
+            </div>
+        </footer>
+
+        <%-- Shared confirm dialog: clicking anything with data-ll-confirm opens it first,
+             and OK repeats the click. The server still checks destructive actions. --%>
+        <div class="modal fade" id="LlConfirm" tabindex="-1" aria-labelledby="LlConfirmTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content ll-modal">
+                    <div class="modal-body">
+                        <h2 class="h5 mb-2" id="LlConfirmTitle">Are you sure?</h2>
+                        <p class="text-muted mb-0" id="LlConfirmBody"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" id="LlConfirmOk">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="<%: Asset("~/Scripts/jquery.min.js") %>"></script>
+        <script src="<%: Asset("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+        <script>
+            (function () {
+                var dialog = document.getElementById('LlConfirm');
+                if (!dialog || !window.bootstrap) { return; }
+                var modal = bootstrap.Modal.getOrCreateInstance(dialog);
+                var title = document.getElementById('LlConfirmTitle');
+                var body = document.getElementById('LlConfirmBody');
+                var ok = document.getElementById('LlConfirmOk');
+                var pending = null;
+
+                // Capture phase, so this runs before the button's own click handling.
+                document.addEventListener('click', function (e) {
+                    var el = e.target.closest('[data-ll-confirm]');
+                    if (!el) { return; }
+                    if (el.getAttribute('data-ll-confirmed') === '1') {
+                        el.removeAttribute('data-ll-confirmed');
+                        return;
+                    }
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    pending = el;
+                    title.textContent = el.getAttribute('data-ll-confirm-title') || 'Are you sure?';
+                    body.textContent = el.getAttribute('data-ll-confirm');
+                    ok.textContent = el.getAttribute('data-ll-confirm-ok') || 'Confirm';
+                    modal.show();
+                }, true);
+
+                ok.addEventListener('click', function () {
+                    if (!pending) { return; }
+                    var el = pending;
+                    pending = null;
+                    modal.hide();
+                    el.setAttribute('data-ll-confirmed', '1');
+                    el.click();
+                });
+            })();
+
+            // "Mark all as read": clear the dots and count now, save in the background.
+            (function () {
+                var btn = document.querySelector('[data-ll-mark-read]');
+                if (!btn) { return; }
+                btn.addEventListener('click', function () {
+                    if (window.fetch) {
+                        fetch('<%: ResolveUrl("~/Account/MarkNotificationsRead.ashx") %>', {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            headers: { 'X-Requested-With': 'LinguaLeap' }
+                        });
+                    }
+                    document.querySelectorAll('.ll-notify-item.is-unread').forEach(function (el) { el.classList.remove('is-unread'); });
+                    document.querySelectorAll('.ll-notify-dot, .ll-bell-count').forEach(function (el) { el.remove(); });
+                    var bell = document.getElementById('BellToggle');
+                    if (bell) { bell.setAttribute('aria-label', 'Notifications, none unread'); }
+                    btn.remove();
+                });
+            })();
+
+            // Light/dark switch: swaps colours straight away (no reload) and saves via SetTheme.ashx.
+            // The Settings page preview uses window.llSetTheme too.
+            (function () {
+                var root = document.documentElement;
+                var saveUrl = '<%: ResolveUrl("~/Account/SetTheme.ashx") %>';
+
+                function apply(theme) {
+                    root.setAttribute('data-bs-theme', theme);
+                    var meta = document.querySelector('meta[name="color-scheme"]');
+                    if (meta) { meta.setAttribute('content', theme); }
+                    document.querySelectorAll('[data-ll-theme-toggle]').forEach(function (el) {
+                        if (el.getAttribute('role') === 'switch') {
+                            el.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
+                        }
+                        var label = el.querySelector('.ll-theme-label');
+                        if (label) { label.textContent = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'; }
+                    });
+                }
+
+                function save(theme) {
+                    if (!window.fetch) { return; }
+                    fetch(saveUrl, {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'X-Requested-With': 'LinguaLeap',
+                            'Content-Type': 'application/x-www-form-urlencoded'
+                        },
+                        body: 'theme=' + theme
+                    }).catch(function () { /* stays changed for this page; not saved */ });
+                }
+
+                window.llSetTheme = apply;
+
+                document.addEventListener('click', function (e) {
+                    var toggle = e.target.closest('[data-ll-theme-toggle]');
+                    if (!toggle) { return; }
+                    e.preventDefault();
+                    var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                    apply(next);
+                    save(next);
+                });
+
+                apply(root.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light');
+            })();
+        </script>
+    </form>
+</body>
+</html>

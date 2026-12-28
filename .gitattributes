@@ -1,0 +1,13 @@
+# Text files are stored with LF in git and checked out with CRLF (Windows / Visual Studio).
+* text=auto eol=crlf
+
+# Never touch binary files.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.mdf binary
+*.ldf binary
