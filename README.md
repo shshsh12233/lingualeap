@@ -151,6 +151,4 @@ so access is enforced by the framework before a page runs, not by hiding links.
   unexpected error shows "Something went wrong", never a stack trace
   (`customErrors` on, `debug="false"`).
 
-## Team
 
-Liew Yu Yuan (TP076230) · Loh Ee Zun (TP077055) · Seath Tan ZiRen (TP077241)
